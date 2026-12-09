@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brightside Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    Mock webapp for VPS Sim. The sim loads this page with the student's
+    state in the URL fragment: #db=ok|fail&err=...&name=...&ip=...
+    Plain HTML, CSS and JS: no server code, no external fonts or scripts.
+    The nav uses buttons, not #links, because changing the fragment reloads
+    the page with the new sim state.
+  -->
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <img class="logo" src="Logo.svg" alt="Brightside Bakery logo" width="56" height="56">
+        <div>
+          <h1>Brightside Bakery</h1>
+          <p class="tag">Fresh bread, baked before you wake. Now open Sundays!</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <button type="button" data-go="bakes">Today's bakes</button>
+        <button type="button" data-go="about">Our story</button>
+        <button type="button" data-go="visit">Visit us</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="db-error" class="wrap db-error-wrap" hidden>
+      <div class="db-error" role="alert">
+        <h2>Database connection failed</h2>
+        <p>The site couldn't reach its database, so there's nothing to show yet.</p>
+        <pre id="db-error-text"></pre>
+      </div>
+    </section>
+
+    <div id="content" hidden>
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <p class="hero-kicker">Family bakery since 1987</p>
+          <h2 class="hero-title">Proper bread, made slowly, sold warm.</h2>
+          <p class="hero-text">Every loaf is mixed by hand the night before and baked from 4am in our stone-floored oven on Market Street.</p>
+          <button type="button" class="cta" data-go="bakes">See today's bakes</button>
+        </div>
+      </section>
+
+      <section id="bakes" class="wrap section">
+        <h2>Today's bakes</h2>
+        <p class="lede">Straight from our database, so this list is always up to date.</p>
+        <div id="menu" class="menu"></div>
+        <p class="order">Order by noon for collection tomorrow.</p>
+      </section>
+
+      <section id="about" class="band">
+        <div class="wrap section about">
+          <div>
+            <h2>Our story</h2>
+            <p>Brightside started when Priya's grandad, Arun, turned a corner shop into a bakery with one oven and a sourdough starter he called Bertha. Bertha is still going.</p>
+            <p>Priya runs the bakery now with a small team of early risers. We use flour milled forty miles away, butter from a farm down the road, and nothing we can't pronounce.</p>
+          </div>
+          <ul class="facts">
+            <li><strong>36 hrs</strong><span>to make one sourdough loaf</span></li>
+            <li><strong>4am</strong><span>when the first oven goes on</span></li>
+            <li><strong>0</strong><span>loaves wasted: leftovers go to the food bank</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="visit" class="wrap section visit">
+        <div>
+          <h2>Visit us</h2>
+          <p class="address">14 Market Street<br>Hollinsworth<br>HW1 4BK</p>
+          <p>Phone: 01632 960 482<br>Email: hello@brightside.hlc.test</p>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <table class="hours">
+            <tr><th>Monday – Friday</th><td>7:30 – 17:00</td></tr>
+            <tr><th>Saturday</th><td>8:00 – 16:00</td></tr>
+            <tr><th>Sunday</th><td>9:00 – 13:00</td></tr>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>&copy; Brightside Bakery</span>
+      <span id="deployed-by"></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
