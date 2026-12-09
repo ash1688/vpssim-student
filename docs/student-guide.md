@@ -4,9 +4,10 @@ VPS Sim is a pretend computer desktop in your browser. On it you rent a server f
 
 ## Starting
 
-1. Open the link your teacher gives you.
-2. Type your name and press **Start**. Use **the same name every time**: it sets up your own server, IP address and website, which are different from everyone else's.
-3. Leave **Start at** on Mission 1 unless your teacher tells you to catch up (see below).
+1. Get the sim from **https://github.com/ash1688/vpssim-student**. Either run `git clone https://github.com/ash1688/vpssim-student.git`, or click **Code → Download ZIP** and extract the whole ZIP.
+2. Open the folder and double-click **vps-sim.html**. It opens in your browser. Keep it next to the `webapp` folder.
+3. Type your name and press **Start**. Use **the same name every time**: it sets up your own server, IP address and website, which are different from everyone else's.
+4. Leave **Start at** on Mission 1 unless your teacher tells you to catch up (see below).
 
 ## The desktop
 
