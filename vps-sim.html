@@ -1113,7 +1113,7 @@ button.dk-nav__item.is-current { background: #18181b; }
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // ../VPSsim/src/domain/seed.js
+  // src/domain/seed.js
   var IP_PREFIXES = ["192.0.2", "198.51.100", "203.0.113"];
   var PASSWORD_ALPHABET = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function normaliseName(name) {
@@ -1150,7 +1150,7 @@ button.dk-nav__item.is-current { background: #18181b; }
     return { ip: `${prefix}.${host}`, hostname: hostname2, rootPassword };
   }
 
-  // ../VPSsim/src/domain/plans.js
+  // src/domain/plans.js
   var PLANS = [
     { id: "hlc-1", name: "Starter", vcpus: 1, ramMB: 1024, diskGB: 25, priceGBP: 4 },
     { id: "hlc-2", name: "Standard", vcpus: 2, ramMB: 2048, diskGB: 50, priceGBP: 8, note: "Recommended for Docker and Dokploy" },
@@ -1162,7 +1162,7 @@ button.dk-nav__item.is-current { background: #18181b; }
     return PLANS.find((p) => p.id === id2);
   }
 
-  // ../VPSsim/src/domain/packages.js
+  // src/domain/packages.js
   var MIRROR = "http://archive.ubuntu.com/ubuntu";
   var MIRROR_IP = "185.125.190.81";
   var BASE_INSTALLED = {
@@ -1264,7 +1264,7 @@ button.dk-nav__item.is-current { background: #18181b; }
     return null;
   }
 
-  // ../VPSsim/src/domain/perm.js
+  // src/domain/perm.js
   function userGroups(state, user) {
     const groups2 = [user];
     for (const [name, g] of Object.entries(state.server.groups)) {
@@ -1292,7 +1292,7 @@ button.dk-nav__item.is-current { background: #18181b; }
     return (node.type === "dir" ? "d" : "-") + chars.join("");
   }
 
-  // ../VPSsim/src/domain/fs.js
+  // src/domain/fs.js
   function resolvePath(cwd, input, home2) {
     let p = input;
     if (p === "~" || p.startsWith("~/")) p = home2 + p.slice(1);
@@ -1324,7 +1324,7 @@ button.dk-nav__item.is-current { background: #18181b; }
     return cwd;
   }
 
-  // ../VPSsim/src/domain/parse.js
+  // src/domain/parse.js
   var OPERATORS = ["&&", "||", ">>", "2>>", "2>", ">", "<", "|", ";"];
   function syntaxError(token) {
     return { error: `bash: syntax error near unexpected token \`${token}'
@@ -1475,7 +1475,7 @@ button.dk-nav__item.is-current { background: #18181b; }
     return new RegExp(`^${body}$`);
   }
 
-  // ../VPSsim/src/domain/sshd.js
+  // src/domain/sshd.js
   var SSHD_CONFIG = "/etc/ssh/sshd_config";
   var DEFAULT_SSHD_CONFIG = `
 # This is the sshd server system-wide configuration file.  See
@@ -1667,7 +1667,7 @@ Subsystem	sftp	/usr/lib/openssh/sftp-server
     return true;
   }
 
-  // ../VPSsim/src/domain/state.js
+  // src/domain/state.js
   var STATE_VERSION = 1;
   var BASE_DISK_USED_MB = 1946;
   var IMAGE_TIME = Date.UTC(2024, 7, 30, 12, 2);
@@ -1808,7 +1808,7 @@ mesg n 2> /dev/null || true
     };
   }
 
-  // ../VPSsim/src/domain/docker.js
+  // src/domain/docker.js
   var DOCKER_VERSION = "27.3.1";
   var REGISTRY = {
     "hello-world": { tag: "latest", id: "d2c94e258dcb", sizeMB: 0.013, created: "18 months ago", layers: ["c1ec31eb5944"], command: '"/hello"' },
@@ -1885,7 +1885,7 @@ mesg n 2> /dev/null || true
     return (state.server.containers ?? []).find((c) => c.name === ref || ref.length >= 2 && c.id.startsWith(ref)) ?? null;
   }
 
-  // ../VPSsim/src/domain/sysinfo.js
+  // src/domain/sysinfo.js
   function containerMemMiB(state) {
     if (!state.server.services?.docker?.active) return 0;
     return (state.server.containers ?? []).filter((c) => c.running).reduce((sum, c) => sum + containerProfile(c).memMB, 0);
@@ -1942,7 +1942,7 @@ mesg n 2> /dev/null || true
     return ["52", "54", "00", ...tail2].join(":");
   }
 
-  // ../VPSsim/src/domain/reachability.js
+  // src/domain/reachability.js
   var CLIENT_IP = "100.64.23.17";
   function listener(state, port, proto = "tcp", local = false) {
     for (const [name, svc] of Object.entries(state.server.services)) {
@@ -1982,7 +1982,7 @@ mesg n 2> /dev/null || true
     return target ? { reachable: true, reason: "ok" } : { reachable: false, reason: "refused" };
   }
 
-  // ../VPSsim/src/domain/dns.js
+  // src/domain/dns.js
   var IPV4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
   var LABEL = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/;
   var TXT_LABEL = /^_?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\._?[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/;
@@ -2061,7 +2061,7 @@ mesg n 2> /dev/null || true
     return (state.server.dnsExtra ?? []).filter((r) => r.type === "TXT" && r.host === String(host).toLowerCase()).map((r) => r.value);
   }
 
-  // ../VPSsim/src/domain/database.js
+  // src/domain/database.js
   var column = (name, type) => ({ name, type });
   var SEED = {
     products: {
@@ -2327,7 +2327,7 @@ For more options, use mysqldump --help
     return { state: setTables(state, svcId, tables), queries: parsed.queries };
   }
 
-  // ../VPSsim/src/domain/load.js
+  // src/domain/load.js
   function wobble(now, seed = 0) {
     let h = Math.floor(now / 1e3) * 2654435761 + seed * 40503 >>> 0;
     h = Math.imul(h ^ h >>> 13, 1540483477) >>> 0;
@@ -2370,7 +2370,7 @@ For more options, use mysqldump --help
     };
   }
 
-  // ../VPSsim/src/domain/commands/docker.js
+  // src/domain/commands/docker.js
   var SOCK = "unix:///var/run/docker.sock";
   function installDocker(state, now) {
     const already = dockerInstalled(state);
@@ -3104,7 +3104,7 @@ See 'docker --help'
     }
   }
 
-  // ../VPSsim/src/domain/dokploy.js
+  // src/domain/dokploy.js
   var DOKPLOY_VERSION = "v0.10.3";
   var DOKPLOY_SCRIPT = `#!/bin/bash
 # vps-sim-installer: dokploy
@@ -3443,7 +3443,7 @@ Please go to http://${next.server.ip}:3000
     return { ok: true };
   }
 
-  // ../VPSsim/src/domain/fsops.js
+  // src/domain/fsops.js
   var ENOENT = "No such file or directory";
   var ENOTDIR = "Not a directory";
   var EACCES = "Permission denied";
@@ -3510,7 +3510,7 @@ Please go to http://${next.server.ip}:3000
     return null;
   }
 
-  // ../VPSsim/src/domain/hosting.js
+  // src/domain/hosting.js
   var PANEL_HOST = "cp-uk3.hlc.test";
   var PANEL_PORT = 8083;
   var MAIL_HOST = "mail-uk3.hlc.test";
@@ -3713,7 +3713,7 @@ Your message: "${msg.subject}"`,
     return { state: withHosting(state, { mailboxes: { ...h.mailboxes, [local]: { ...box, messages: messages2 } } }), restored: missing.length };
   }
 
-  // ../VPSsim/src/domain/web.js
+  // src/domain/web.js
   var NGINX_WELCOME = `<!DOCTYPE html>
 <html>
 <head>
@@ -3941,7 +3941,7 @@ Commercial support is available at
     return { ...state, client: { ...state.client, history: history2 } };
   }
 
-  // ../VPSsim/src/domain/missions.js
+  // src/domain/missions.js
   function parseSize(text, unit = "G") {
     const m = /^\s*([\d.]+)\s*([kmgt]?)\s*(i?b?)\s*$/i.exec(String(text).replace(/,/g, ""));
     if (!m) return null;
@@ -4680,7 +4680,7 @@ Commercial support is available at
     return { correct: true, state: next, completedMission };
   }
 
-  // ../VPSsim/src/domain/notfound.js
+  // src/domain/notfound.js
   var INSTALLABLE = {
     tree: ["tree"],
     htop: ["htop"],
@@ -4777,7 +4777,7 @@ Commercial support is available at
     return `\`${name}\` isn't part of this simulation.${nearest ? ` Try \`${nearest}\` instead.` : ""}`;
   }
 
-  // ../VPSsim/src/domain/commands/apt.js
+  // src/domain/commands/apt.js
   var pkg = (name) => Object.prototype.hasOwnProperty.call(CATALOG, name) ? CATALOG[name] : void 0;
   var READING = "Reading package lists... Done\nBuilding dependency tree... Done\nReading state information... Done\n";
   var LOCK_ERROR = "E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)\nE: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?\n";
@@ -5140,14 +5140,14 @@ Most used commands:
   }
   var aptGet = (args, ctx2) => aptCommand("apt-get", args, ctx2);
 
-  // ../VPSsim/src/domain/commands/tools.js
+  // src/domain/commands/tools.js
   var tools_exports = {};
   __export(tools_exports, {
     htop: () => htop,
     tree: () => tree
   });
 
-  // ../VPSsim/src/domain/format.js
+  // src/domain/format.js
   function formatColumns(names, width = 80) {
     if (!names.length) return "";
     const n = names.length;
@@ -5193,7 +5193,7 @@ Most used commands:
     return [...flags].find((f) => !allowed.includes(f));
   }
 
-  // ../VPSsim/src/domain/commands/system.js
+  // src/domain/commands/system.js
   var system_exports = {};
   __export(system_exports, {
     df: () => df,
@@ -5355,7 +5355,7 @@ Try 'df --help' for more information.
     return { fullscreen: { text, exitKeys: ["q"] } };
   }
 
-  // ../VPSsim/src/domain/commands/tools.js
+  // src/domain/commands/tools.js
   function tree(args, ctx2) {
     const { state, session } = ctx2;
     const { flags, operands } = parseArgs(args);
@@ -5392,7 +5392,7 @@ ${dirs} director${dirs === 1 ? "y" : "ies"}, ${files} file${files === 1 ? "" : "
     return top(args, ctx2);
   }
 
-  // ../VPSsim/src/domain/commands/users.js
+  // src/domain/commands/users.js
   var users_exports = {};
   __export(users_exports, {
     adduser: () => adduser,
@@ -5406,7 +5406,7 @@ ${dirs} director${dirs === 1 ? "y" : "ies"}, ${files} file${files === 1 ? "" : "
     usermod: () => usermod
   });
 
-  // ../VPSsim/src/domain/authlog.js
+  // src/domain/authlog.js
   function syslogTime(now) {
     const iso = new Date(now).toISOString();
     return `${iso.slice(0, 19)}.${iso.slice(20, 23)}000+00:00`;
@@ -5421,7 +5421,7 @@ ${dirs} director${dirs === 1 ? "y" : "ies"}, ${files} file${files === 1 ? "" : "
     return { ...state, server: { ...state.server, fs: fs2 } };
   }
 
-  // ../VPSsim/src/domain/commands/users.js
+  // src/domain/commands/users.js
   var has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   var NAME_RE = /^[a-z][-a-z0-9_]*\$?$/;
   var LOCK = (cmd) => `${cmd}: Permission denied.
@@ -5713,7 +5713,7 @@ info: Copying files from \`/etc/skel' ...
     return exit(args, ctx2);
   }
 
-  // ../VPSsim/src/domain/commands/services.js
+  // src/domain/commands/services.js
   var services_exports = {};
   __export(services_exports, {
     service: () => service2,
@@ -5924,7 +5924,7 @@ Removed "/etc/systemd/system/multi-user.target.wants/${name}.service".
     return { stderr: "sshd re-exec requires execution with an absolute path\n", status: 1 };
   }
 
-  // ../VPSsim/src/domain/commands/editor.js
+  // src/domain/commands/editor.js
   var countLines = (text) => text === "" ? 0 : text.split("\n").length - (text.endsWith("\n") ? 1 : 0);
   function nano(args, ctx2) {
     const { state, session } = ctx2;
@@ -5953,7 +5953,7 @@ Removed "/etc/systemd/system/multi-user.target.wants/${name}.service".
     return { state: withFs(state, fs2), message: `[ Wrote ${lines} line${lines === 1 ? "" : "s"} ]`, ok: true };
   }
 
-  // ../VPSsim/src/domain/commands/ufw.js
+  // src/domain/commands/ufw.js
   var SERVICES = {
     ssh: [22, "tcp"],
     http: [80, "tcp"],
@@ -6241,7 +6241,7 @@ Usage: ufw COMMAND
     }
   }
 
-  // ../VPSsim/src/domain/commands/text.js
+  // src/domain/commands/text.js
   var text_exports = {};
   __export(text_exports, {
     grep: () => grep,
@@ -6411,7 +6411,7 @@ Try '${cmd} --help' for more information.
     return { stdout, stderr: errors, status: errors ? 1 : 0 };
   }
 
-  // ../VPSsim/src/domain/commands/net.js
+  // src/domain/commands/net.js
   var MARKER = /^# vps-sim-installer: (\S+)$/m;
   var DOCKER_SCRIPT = `#!/bin/sh
 set -e
@@ -6678,7 +6678,7 @@ rtt min/avg/max/mdev = ${f(min)}/${f(avg)}/${f(max)}/${f((max - min) / 4)} ms
     ].join("\n") + "\n";
   }
 
-  // ../VPSsim/src/domain/commands/basic.js
+  // src/domain/commands/basic.js
   var basic_exports = {};
   __export(basic_exports, {
     clear: () => clear,
@@ -6722,7 +6722,7 @@ rtt min/avg/max/mdev = ${f(min)}/${f(avg)}/${f(max)}/${f((max - min) / 4)} ms
     return "\x1B[H\x1B[2J\x1B[3J";
   }
 
-  // ../VPSsim/src/domain/commands/files.js
+  // src/domain/commands/files.js
   var files_exports = {};
   __export(files_exports, {
     cat: () => cat,
@@ -7233,7 +7233,7 @@ ${tryHelp("chown")}`, status: 1 };
     return { state: withFs(state, fs2), stderr: errors.length ? errors.join("\n") + "\n" : "", status: errors.length ? 1 : 0 };
   }
 
-  // ../VPSsim/src/domain/shell.js
+  // src/domain/shell.js
   var commands = { ...basic_exports, ...files_exports, ...system_exports, ...tools_exports, ...users_exports, ...services_exports, ...text_exports, nano, ufw, docker, curl, dig, sh, ping, ss, apt, "apt-get": aptGet };
   var has2 = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   function prompt(state, session) {
@@ -7579,7 +7579,7 @@ ${SUDO_USAGE}`, status: 1 };
     return execute(acc, parsed.statements, 0);
   }
 
-  // ../VPSsim/src/domain/missionStarts.js
+  // src/domain/missionStarts.js
   var catchUpAdminEmail = (state) => `admin@${studentZone(state)}`;
   function must(r, what) {
     if (r.error) throw new Error(`Mission start: ${what} failed: ${r.error}`);
@@ -7677,7 +7677,7 @@ DB_NAME=${creds.databaseName}`), "app env");
     return { ...state, progress: { ...state.progress, steps, missions } };
   }
 
-  // ../VPSsim/src/domain/save.js
+  // src/domain/save.js
   var SAVE_FORMAT = "vps-sim-save";
   var MIGRATIONS = {};
   var WHOLE = /* @__PURE__ */ new Set([
@@ -7737,7 +7737,7 @@ DB_NAME=${creds.databaseName}`), "app env");
     return { ok: true, state: merged };
   }
 
-  // ../VPSsim/src/domain/tickets.js
+  // src/domain/tickets.js
   var withServer = (state, patch) => ({ ...state, server: { ...state.server, ...patch } });
   function attackerIp(state) {
     return state.server.ip === "203.0.113.66" ? "203.0.113.67" : "203.0.113.66";
@@ -7767,7 +7767,7 @@ DB_NAME=${creds.databaseName}`), "app env");
       unlockAfter: 4,
       from: "Priya Shah, Brightside Bakery",
       subject: "Our logo has vanished",
-      body: 'Hello,\n\nMy nephew pushed a small update to the website for us this morning (something about Sunday opening) and Dokploy redeployed it. Now the logo at the top shows as a broken picture.\n\nHe says "it works on my Windows laptop". Can you get our logo back?\n\nPriya',
+      body: 'Hello,\n\nMy nephew pushed a small update to the website for us this morning (something about Sunday opening) and Dokploy redeployed it. Now the logo at the top shows as a broken picture.\n\nHe says "it works fine on my laptop". Can you get our logo back?\n\nPriya',
       take: (state, now) => {
         const app = liveApp(state);
         if (!app) return NO_SITE;
@@ -8110,7 +8110,7 @@ Priya`,
     return { state: withTickets(state, { ...p, active: null, solved: { ...p.solved, [ticket.id]: now } }), solved: ticket.id };
   }
 
-  // ../VPSsim/src/ui/store.js
+  // src/ui/store.js
   function createStore(initial = null, transform = null) {
     let state = initial;
     const listeners = /* @__PURE__ */ new Set();
@@ -8129,7 +8129,7 @@ Priya`,
     };
   }
 
-  // ../VPSsim/src/ui/text.js
+  // src/ui/text.js
   function richText(text) {
     return text.split("`").map((part, i) => {
       if (i % 2 === 0) return document.createTextNode(part);
@@ -8139,7 +8139,7 @@ Priya`,
     });
   }
 
-  // ../VPSsim/src/ui/windows.js
+  // src/ui/windows.js
   function createWindowManager(desktop2, taskbar) {
     const windows = /* @__PURE__ */ new Map();
     let z2 = 10;
@@ -8336,7 +8336,7 @@ Priya`,
     return { open, centre, messageBox, closeAll, get: (id2) => windows.get(id2) };
   }
 
-  // ../VPSsim/src/content/explain.js
+  // src/content/explain.js
   var EXPLAIN = {
     missions: {
       title: "How Missions work",
@@ -8416,7 +8416,7 @@ Priya`,
     }
   };
 
-  // ../VPSsim/src/domain/hypervisor.js
+  // src/domain/hypervisor.js
   function hypervisorView(state) {
     const h = hashName(state.student.name);
     let r = h;
@@ -8449,7 +8449,7 @@ Priya`,
     };
   }
 
-  // ../VPSsim/src/domain/console.js
+  // src/domain/console.js
   function consoleLogin(state, user, password, now) {
     const record = Object.prototype.hasOwnProperty.call(state.server.users, user) ? state.server.users[user] : null;
     const ok = !!record && typeof record.password === "string" && record.password !== "" && password === record.password;
@@ -8461,7 +8461,7 @@ Priya`,
     return { ok, state: appendAuthLog(state, now, program, lines) };
   }
 
-  // ../VPSsim/src/domain/hints.js
+  // src/domain/hints.js
   function currentStep(state) {
     const mission = currentMission(state);
     if (state.progress.missions[mission.id]) return null;
@@ -8502,7 +8502,7 @@ Priya`,
     return withProgress(state, patch);
   }
 
-  // ../VPSsim/src/domain/ticketChat.js
+  // src/domain/ticketChat.js
   var COLLEAGUE = { name: "Jordan Reid", role: "Senior Tech" };
   var ASKS = [
     "Any idea where I should look?",
@@ -8530,10 +8530,10 @@ Priya`,
     T3: {
       hints: [
         "Start with what changed: the nephew's update. In Dokploy, check which branch the app is deploying now. Then compare what the page asks for with the file names in that branch.",
-        "The page asks for `Logo.svg`, but the file is called `logo.svg`. Windows ignores capitals in file names and Linux doesn't. That's why it \"works on his laptop\".",
-        "In Dokploy, open the app, set the branch back to `main` on the General tab, press Save, then Deploy. The proper long-term fix is for the nephew to correct the file name in his branch."
+        "The page now asks for `images/logo.svg`, but there's no `images` folder in the branch: the logo is still `logo.svg` at the top. He moved it on his laptop and never committed the new folder. That's why it \"works on his laptop\".",
+        "In Dokploy, open the app, set the branch back to `main` on the General tab, press Save, then Deploy. The proper long-term fix is for the nephew to commit the missing `images` folder."
       ],
-      solved: "Logo's back \u{1F44D} Case-sensitive file names catch out loads of people moving from Windows to Linux servers."
+      solved: `Logo's back \u{1F44D} "Works on my machine" usually means a file that never left it. The server only gets what was committed.`
     },
     T4: {
       hints: [
@@ -8659,7 +8659,7 @@ Priya`,
     })).filter((t) => t.messages.length).sort((a, b2) => b2.messages.at(-1).at - a.messages.at(-1).at);
   }
 
-  // ../VPSsim/node_modules/@xterm/xterm/lib/xterm.mjs
+  // node_modules/@xterm/xterm/lib/xterm.mjs
   /**
    * Copyright (c) 2014-2024 The xterm.js authors. All rights reserved.
    * @license MIT
@@ -17785,7 +17785,7 @@ ${h.join(`
     }
   };
 
-  // ../VPSsim/src/ui/terminal.js
+  // src/ui/terminal.js
   var toCrlf = (s15) => s15.replace(/\r?\n/g, "\r\n");
   function createTerminal(container) {
     const term = new Dl({
@@ -17912,7 +17912,7 @@ ${h.join(`
     };
   }
 
-  // ../VPSsim/src/ui/nano.js
+  // src/ui/nano.js
   var COLS = 80;
   var ROWS = 24;
   var TEXT_ROWS = ROWS - 4;
@@ -18200,7 +18200,7 @@ ${h.join(`
     });
   }
 
-  // ../VPSsim/src/ui/missionsWindow.js
+  // src/ui/missionsWindow.js
   function el2(tag, className, children = []) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -18340,7 +18340,7 @@ ${h.join(`
     return store.subscribe(render);
   }
 
-  // ../VPSsim/src/ui/session.js
+  // src/ui/session.js
   function openTerminalWindow(ctx2, { id: id2, title, icon, x, y, className, explain = "terminal", onClose }) {
     const { wm: wm2, store } = ctx2;
     const body = document.createElement("div");
@@ -18455,7 +18455,7 @@ ${h.join(`
     return "closed";
   }
 
-  // ../VPSsim/src/ui/recoveryConsole.js
+  // src/ui/recoveryConsole.js
   function openRecoveryConsole(ctx2) {
     const { wm: wm2, store } = ctx2;
     const existing = wm2.get("hlc-console");
@@ -18506,7 +18506,7 @@ ${IMAGE} ${host} tty1
     })();
   }
 
-  // ../VPSsim/src/ui/dokployPanel.js
+  // src/ui/dokployPanel.js
   var STATUS = { running: "Running", stopped: "Stopped" };
   var statusLabel = (svc) => STATUS[svc.status] ?? "Not deployed";
   function el3(tag, attrs = {}, children = []) {
@@ -18867,7 +18867,7 @@ ${IMAGE} ${host} tty1
     return () => unsubscribe();
   }
 
-  // ../VPSsim/src/ui/netdataPanel.js
+  // src/ui/netdataPanel.js
   var SECONDS = 60;
   var SVG = "http://www.w3.org/2000/svg";
   function el4(tag, className, children = []) {
@@ -18969,7 +18969,7 @@ ${IMAGE} ${host} tty1
     return () => clearInterval(timer);
   }
 
-  // ../VPSsim/src/ui/adminerPanel.js
+  // src/ui/adminerPanel.js
   function el5(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
     for (const [k, v2] of Object.entries(attrs)) {
@@ -19197,7 +19197,7 @@ ${IMAGE} ${host} tty1
     return () => unsubscribe();
   }
 
-  // ../VPSsim/src/ui/hestiaPanel.js
+  // src/ui/hestiaPanel.js
   function el6(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
     for (const [k, v2] of Object.entries(attrs)) {
@@ -19428,7 +19428,7 @@ ${IMAGE} ${host} tty1
     return () => unsubscribe();
   }
 
-  // ../VPSsim/src/ui/webmailPanel.js
+  // src/ui/webmailPanel.js
   function el7(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
     for (const [k, v2] of Object.entries(attrs)) {
@@ -19586,7 +19586,7 @@ ${IMAGE} ${host} tty1
     return () => unsubscribe();
   }
 
-  // ../VPSsim/src/ui/browser.js
+  // src/ui/browser.js
   var TIMEOUT_MS = 3500;
   var esc = (s15) => String(s15).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   var ERRORS = {
@@ -19750,7 +19750,7 @@ ${IMAGE} ${host} tty1
     return win;
   }
 
-  // ../VPSsim/src/ui/hlcCloud.js
+  // src/ui/hlcCloud.js
   var ORDER_MS = 2500;
   var PROVISION_MS = 4e3;
   var esc2 = (s15) => String(s15).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -20018,7 +20018,7 @@ ${IMAGE} ${host} tty1
     return win;
   }
 
-  // ../VPSsim/src/domain/ssh.js
+  // src/domain/ssh.js
   var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   var HOSTNAME_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/i;
   var IPV4_RE = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
@@ -20105,7 +20105,7 @@ ${IMAGE} ${host} tty1
     return appendAuthLog(state, now, `sshd[${pidAt(now)}]`, lines);
   }
 
-  // ../VPSsim/src/domain/keys.js
+  // src/domain/keys.js
   var B642 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   function randomB64(seed, length) {
     let h = seed >>> 0;
@@ -20174,7 +20174,7 @@ ${IMAGE} ${host} tty1
     ]);
   }
 
-  // ../VPSsim/src/ui/putty.js
+  // src/ui/putty.js
   var TIMEOUT_MS2 = 4e3;
   var sessionCount = 0;
   function motd(now) {
@@ -20399,7 +20399,7 @@ ${IMAGE} ${host} tty1
     if (ended === "logout") setTimeout(() => win.close(), 400);
   }
 
-  // ../VPSsim/src/ui/ticketsWindow.js
+  // src/ui/ticketsWindow.js
   function el8(tag, className, children = []) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -20473,7 +20473,7 @@ ${IMAGE} ${host} tty1
     return wm2.open({ id: "tickets", title: "Tickets", icon: "\u{1F4E8}", body, x: 140, y: 80, className: "window--tickets", explain: () => EXPLAIN.tickets, onClose: unsubscribe });
   }
 
-  // ../VPSsim/src/ui/messagesWindow.js
+  // src/ui/messagesWindow.js
   var TYPING_MS = 1200;
   var TOAST_MS = 6e3;
   var FIRST_NAME = COLLEAGUE.name.split(" ")[0];
@@ -20706,7 +20706,7 @@ ${IMAGE} ${host} tty1
     };
   }
 
-  // ../VPSsim/src/ui/puttygen.js
+  // src/ui/puttygen.js
   function el10(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
     for (const [k, v2] of Object.entries(attrs)) {
@@ -20818,7 +20818,7 @@ ${IMAGE} ${host} tty1
     });
   }
 
-  // ../VPSsim/src/ui/main.js
+  // src/ui/main.js
   var AUTOSAVE_KEY = "vps-sim:autosave";
   var $2 = (id2) => document.getElementById(id2);
   var desktop = $2("desktop");
